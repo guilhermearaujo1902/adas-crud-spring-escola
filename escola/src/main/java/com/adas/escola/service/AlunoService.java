@@ -34,13 +34,12 @@ public class AlunoService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Faltou enviar valor para o parametro 'name'");
         }
 
-        Aluno aluno = null;
+        Aluno aluno;
 
         if (id == null) {
             // Seguindo a rotina do IF, o banco executa o comando INSERT
             // Declaração de objeto com construtor do Lombok
             aluno = Aluno.builder()
-                    .id(id)
                     .name(name)
                     .status(status)
                     .age(age)
@@ -57,4 +56,11 @@ public class AlunoService {
             return this.alunoRepository.save(aluno);
         }
     }
+
+    public Aluno delete(Integer id) {
+        Aluno alunoExclusao = this.findById(id);
+        this.alunoRepository.delete(alunoExclusao);
+        return alunoExclusao;
+    }
+
 }

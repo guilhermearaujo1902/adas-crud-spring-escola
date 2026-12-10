@@ -44,6 +44,9 @@ public class AlunoController {
         return ResponseEntity.ok().body(this.alunoService.save(id, name, true, age, null));
     }
 
-    // IMPLEMENTAR O ENDPOINT DE DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Aluno> delete(@PathVariable Integer id) {
+        return ResponseEntity.ok().body(this.alunoService.delete(id));
+    }
 
 }
