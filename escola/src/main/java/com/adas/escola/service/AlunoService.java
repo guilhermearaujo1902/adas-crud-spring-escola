@@ -29,32 +29,14 @@ public class AlunoService {
         return alunoFiltrado;
     }
 
-    public Aluno save(Integer id, String name, boolean status, Integer age, Double average) {
-        if (name.isEmpty() || name.isBlank()) {
+    public Aluno save(Aluno aluno, Integer id) {
+        if (aluno.getName().isEmpty() || aluno.getName().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Faltou enviar valor para o parametro 'name'");
         }
 
-        Aluno aluno;
+        Aluno alunoValidar = this.findById(id);
 
-        if (id == null) {
-            // Seguindo a rotina do IF, o banco executa o comando INSERT
-            // Declaração de objeto com construtor do Lombok
-            aluno = Aluno.builder()
-                    .name(name)
-                    .status(status)
-                    .age(age)
-                    .average(average)
-                    .build();
-            return this.alunoRepository.save(aluno);
-        } else {
-            // Seguindo a rotina do ELSE, o banco executa o comando UPDATE
-            aluno = this.findById(id);
-            aluno.setName(name);
-            aluno.setStatus(status);
-            aluno.setAge(age);
-            aluno.setAverage(average);
-            return this.alunoRepository.save(aluno);
-        }
+        return this.alunoRepository.save(aluno);
     }
 
     public Aluno delete(Integer id) {
